@@ -1,7 +1,7 @@
 # Egress proxy of a custom stack (docs/stacks.md). Built on each STACKS node
 # by castord (rust/crates/castord/src/stacks/edge.rs) as castor.local/egress:2.
 # A static binary on an empty image: no shell, no runtime, nothing else to use.
-FROM rust:1.98-alpine@sha256:7cc1c22d77d9432f7fe012a70e6d3e555af54c2a6832700ed7d553f1769ae89f AS build
+FROM rust:1.99-alpine@sha256:44819b27be4c97b0e4d7203bd2e02c4820f97700211b6a37fb4c246a2de59383 AS build
 WORKDIR /src
 COPY Cargo.toml Cargo.lock ./
 COPY src src
