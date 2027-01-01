@@ -15,7 +15,7 @@
 # Only BASE_DOMAIN is baked in (into the portal's client bundle); everything
 # else comes from the environment at run time (see .env.example).
 
-FROM rust:1.98-alpine@sha256:7cc1c22d77d9432f7fe012a70e6d3e555af54c2a6832700ed7d553f1769ae89f AS rust
+FROM rust:1.101-alpine@sha256:8d4d01b8a90fa378730b35ca7a07c6dae02c95a3b4ca5e4905807206f26ae997 AS rust
 WORKDIR /src
 COPY rust/Cargo.toml rust/Cargo.lock ./
 COPY rust/crates crates
@@ -24,7 +24,7 @@ RUN cargo build --release --locked -p castord --bins \
  && cp target/release/castord target/release/castor-admin target/release/castor-monitor target/release/castor-telegram \
     target/release/castor-node-role /out/
 
-FROM node:24-alpine@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f AS portal
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS portal
 WORKDIR /app
 COPY package.json package-lock.json turbo.json tsconfig.base.json ./
 COPY apps/portal/package.json apps/portal/
@@ -49,7 +49,7 @@ RUN npm run build -w @pc/portal && rm -rf apps/portal/.next/cache \
     node_modules/@next/swc-*-gnu node_modules/@img/sharp-linux-* node_modules/@img/sharp-libvips-linux-* \
     node_modules/typescript node_modules/@typescript
 
-FROM node:24-alpine@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f AS runtime
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS runtime
 # castord drives nodes with the docker CLI and OpenSSH, and dumps the
 # control plane with pg_dumpall (the server's major version). The runtime never
 # installs packages, so npm, corepack and yarn go (and their CVEs with them).
